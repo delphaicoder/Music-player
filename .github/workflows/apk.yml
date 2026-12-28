@@ -1,0 +1,15 @@
+name: apk
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q '*.zip' -d app
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          sh app/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/FlacPlayer.apk
